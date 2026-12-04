@@ -25,7 +25,7 @@ export const CORE = {
 //    Used in: Hero, About, Navbar, Footer, Contact
 // ─────────────────────────────────────────────────────────────
 export const PERSONAL = {
-    name: 'SAKSHAM SHARMA',
+    name: 'Saksham Sharma',
     shortName: 'Saksham',
     tagline: 'MERN & Frontend Developer | Software Engineer',
 
@@ -49,7 +49,7 @@ export const PERSONAL = {
     ],
 
     available: true,
-    resumeUrl: '#',
+    resumeUrl: '',
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -57,16 +57,16 @@ export const PERSONAL = {
 //    Typed subtitle roles + animated counter stats
 // ─────────────────────────────────────────────────────────────
 export const TYPED_ROLES = [
-    'Software Engineer 💻',
-    'MERN Stack Developer 🚀',
-    'Frontend Developer ⚛️',
-    'Full-Stack Developer 🧠',
+    'Software Engineer',
+    'MERN Stack Developer',
+    'Frontend Developer',
+    'Full-Stack Architect',
 ]
 
 export const HERO_STATS = [
-    { target: 3, label: 'Featured Projects' },
-    { target: 4, label: 'Certificates' },
-    { target: 200, label: 'Problems Solved' },
+    { target: 3, suffix: '', label: 'Featured Projects' },
+    { target: 5, suffix: '', label: 'Verified Certs' },
+    { target: 200, suffix: '+', label: 'Problems Solved' },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -138,39 +138,42 @@ export const PROJECTS = [
     {
         id: 1, cat: 'web',
         index: '01',
-        kind: 'Serverless Collaborative Editor',
+        kind: 'Collaborative Editor',
         title: 'DocSync',
-        tags: ['React.js', 'Next.js', 'TypeScript', 'TipTap', 'Yjs', 'WebRTC', 'Tailwind CSS'],
+        summary: 'A Google Docs-style rich-text editor where multiple people write together live in the browser — with zero backend server.',
+        tags: ['React.js', 'TypeScript', 'TipTap', 'Yjs (CRDT)', 'WebRTC', 'Tailwind CSS'],
         desc: [
-            'Built a serverless collaborative rich-text editor using Next.js, Yjs (CRDT), and WebRTC — zero backend required for real-time sync.',
-            'Configured WebRTC signaling and peer-to-peer UDP channels, eliminating centralized database dependency for live edits.',
-            'Supports concurrent multi-user editing with conflict-free document merging.',
+            'Instant peer-to-peer live syncing over WebRTC channels',
+            'Conflict-free multi-user merging powered by Yjs CRDTs',
+            'Clean, responsive writing interface built with TipTap & Vite',
         ],
         demoUrl: '#', codeUrl: `https://github.com/${CORE.github}/Real-Time-Collaboration`, liveUrl: '#',
     },
     {
         id: 2, cat: 'web',
         index: '02',
-        kind: 'Full-stack RPG & Activity Tracker',
+        kind: 'Full-Stack Fitness App',
         title: 'Fitness Quest',
+        summary: 'Turns daily workouts into an RPG game with live activity tracking, XP leveling, and competitive leaderboards.',
         tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'REST APIs'],
         desc: [
-            'Built a full-stack fitness RPG with real-time activity tracking, XP progression, and leaderboard features.',
-            'Integrated 3rd-party fitness APIs with MongoDB for persistent user progress and synchronization.',
-            'Designed secure REST APIs for user data management with JWT auth and role-based access.',
+            'Syncs 3rd-party fitness activity data with MongoDB persistence',
+            'Tracks XP progression, levels, and real-time leaderboards',
+            'Protected with JWT authentication and role-based access',
         ],
         demoUrl: '#', codeUrl: `https://github.com/${CORE.github}/Fitness-Quest-RPG`, liveUrl: '#',
     },
     {
         id: 3, cat: 'web',
         index: '03',
-        kind: 'MERN E-Commerce Platform',
+        kind: 'MERN E-Commerce',
         title: 'DigiMart',
-        tags: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
+        summary: 'A full-stack digital storefront for browsing, purchasing, and securely delivering digital products.',
+        tags: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
         desc: [
-            'Built a MERN e-commerce platform supporting secure digital product delivery.',
-            'Developed 6+ REST APIs for user auth, product listing, and purchase flow using Node.js and Express.js.',
-            'Achieved fully responsive UI using React.js, Vite, and Tailwind CSS across mobile and desktop.',
+            '6+ REST APIs handling auth, product listings, and checkout',
+            'Secure digital product delivery backed by Node & MongoDB',
+            'Fully responsive storefront across mobile and desktop',
         ],
         demoUrl: '#', codeUrl: `https://github.com/${CORE.github}/DigiMart`, liveUrl: '#',
     },
@@ -188,9 +191,9 @@ export const PROJECT_FILTERS = [
 export const CERTIFICATES = [
     { abbr: 'SE', col: '#10b981', title: 'Software Engineer Intern', issuer: 'HackerRank', date: '2026', badge: '✅ Verified', gold: true, viewUrl: 'https://www.hackerrank.com/profile/SakshamSharmaDev' },
     { abbr: 'JS', col: '#f7df1e', title: 'JavaScript (Intermediate)', issuer: 'HackerRank', date: '2026', badge: '✅ Verified', gold: true, viewUrl: 'https://www.hackerrank.com/profile/SakshamSharmaDev' },
+    { abbr: 'SQ', col: '#e38c00', title: 'SQL (Basic)', issuer: 'HackerRank', date: '2026', badge: '✅ Verified', gold: true, viewUrl: 'https://www.hackerrank.com/profile/SakshamSharmaDev' },
     { abbr: 'RE', col: '#61dafb', title: 'React (Basic)', issuer: 'HackerRank', date: '2025', badge: '✅ Verified', gold: true, viewUrl: 'https://www.hackerrank.com/profile/SakshamSharmaDev' },
     { abbr: 'PY', col: '#3776ab', title: 'Python (Basic)', issuer: 'HackerRank', date: '2023', badge: '✅ Verified', gold: true, viewUrl: 'https://www.hackerrank.com/profile/SakshamSharmaDev' },
-    { abbr: 'SQ', col: '#e38c00', title: 'SQL (Basic)', issuer: 'HackerRank', date: '2026', badge: '✅ Verified', gold: true, viewUrl: 'https://www.hackerrank.com/profile/SakshamSharmaDev' },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -208,6 +211,21 @@ export const EDUCATION = [
 // ─────────────────────────────────────────────────────────────
 export const EXPERIENCE = [
     {
+        role: 'Full Stack Developer Intern (MERN)',
+        company: 'Iotarise Private Limited',
+        location: 'Gurgaon, India',
+        duration: 'Sep 2025 – Mar 2026',
+        type: 'Internship',
+        emoji: '💻',
+        description: [
+            'Engineered responsive web applications and modular UI components using React.js, Tailwind CSS, and Node.js within a core advanced systems framework.',
+            'Developed robust RESTful API endpoints and middleware with Express.js for secure client-server data flow and real-time integrations.',
+            'Managed database schemas and CRUD operations using MongoDB and Mongoose, ensuring data integrity and query efficiency.',
+            'Aligned workflows with strict production guidelines, code quality metrics, and Agile development cycles under Engineering Lead supervision.',
+        ],
+        tags: ['React.js', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST APIs'],
+    },
+    {
         role: 'Full-Stack Development Intern (MERN Stack)',
         company: 'Hoping Minds – Katina Skills Pvt. Ltd.',
         location: 'Mohali, India',
@@ -215,12 +233,12 @@ export const EXPERIENCE = [
         type: 'Internship',
         emoji: '💻',
         description: [
-            'Architected scalable full-stack applications using MongoDB, Express.js, React.js, and Node.js.',
-            'Designed and built RESTful APIs for secure client-server communication.',
-            'Implemented JWT authentication and integrated frontend with backend services.',
-            'Used Git/Github for version control, testing, debugging, and collaboration.',
+            'Architected scalable full-stack applications using MongoDB, Express.js, React.js, and Node.js following clean MVC patterns.',
+            'Built responsive frontend interfaces using React.js, Redux Toolkit, and Tailwind CSS, optimizing component re-renders and load speeds.',
+            'Engineered 10+ secure RESTful API endpoints with JWT authentication and bcrypt password hashing to safeguard private API routes.',
+            'Managed version control, pull requests, and CI/CD deployment pipelines within an Agile workflow using Git and GitHub.',
         ],
-        tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'JWT', 'Git', 'GitHub'],
+        tags: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'JWT', 'CI/CD'],
     },
 ]
 
