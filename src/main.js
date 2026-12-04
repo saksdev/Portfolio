@@ -417,20 +417,22 @@ function render() {
                             I architect and ship <strong>full-stack web products</strong> — from clean MongoDB schemas and resilient REST APIs to responsive, zero-friction React interfaces.
                         </p>
                         <div class="hero__actions">
-                            <a class="btn btn--primary" href="mailto:${esc(CORE.email)}">
-                                ${ICONS.mail}
-                                <span>Email me</span>
-                            </a>
+                            <div class="email-group">
+                                <a class="email-group__mail" href="mailto:${esc(CORE.email)}">
+                                    ${ICONS.mail}
+                                    <span>Email me</span>
+                                </a>
+                                <button class="email-group__copy" type="button" data-copy-email="${esc(CORE.email)}" aria-label="Copy email address" title="Copy ${esc(CORE.email)}">
+                                    <span class="email-group__icon">${ICONS.copy}</span>
+                                    <span class="email-group__tip" role="status" aria-live="polite">Copied!</span>
+                                </button>
+                            </div>
                             ${resumeHref ? `
                                 <a class="btn btn--secondary" href="${esc(resumeHref)}" target="_blank" rel="noopener noreferrer">
                                     ${ICONS.file}
                                     <span>Resume</span>
                                 </a>
                             ` : ''}
-                            <button class="btn btn--ghost" type="button" data-copy-email="${esc(CORE.email)}">
-                                ${ICONS.copy}
-                                <span>Copy email</span>
-                            </button>
                             <div class="hero__socials">${socialButtons}</div>
                         </div>
                     </div>
@@ -542,14 +544,16 @@ function render() {
                         Looking for a Software Engineer or MERN &amp; Frontend Developer who can own features end-to-end? Let’s connect.
                     </p>
                     <div class="contact-card__actions">
-                        <a class="btn btn--primary" href="mailto:${esc(CORE.email)}">
-                            ${ICONS.mail}
-                            <span>${esc(CORE.email)}</span>
-                        </a>
-                        <button class="btn btn--secondary" type="button" data-copy-email="${esc(CORE.email)}">
-                            ${ICONS.copy}
-                            <span>Copy email</span>
-                        </button>
+                        <div class="email-group">
+                            <a class="email-group__mail" href="mailto:${esc(CORE.email)}">
+                                ${ICONS.mail}
+                                <span>${esc(CORE.email)}</span>
+                            </a>
+                            <button class="email-group__copy" type="button" data-copy-email="${esc(CORE.email)}" aria-label="Copy email address" title="Copy ${esc(CORE.email)}">
+                                <span class="email-group__icon">${ICONS.copy}</span>
+                                <span class="email-group__tip" role="status" aria-live="polite">Copied!</span>
+                            </button>
+                        </div>
                         <a class="btn btn--secondary" href="tel:${esc(CORE.phone.replace(/\s/g, ''))}">
                             ${ICONS.phone}
                             <span>${esc(CORE.phone)}</span>
@@ -742,7 +746,8 @@ function initCountUps() {
 
 function initCopyEmail() {
     document.querySelectorAll('[data-copy-email]').forEach((btn) => {
-        const defaultMarkup = btn.innerHTML
+        const iconSlot = btn.querySelector('.email-group__icon') || btn
+        const defaultIcon = iconSlot.innerHTML
         let timer = null
 
         btn.addEventListener('click', async () => {
@@ -751,12 +756,12 @@ function initCopyEmail() {
             try {
                 await navigator.clipboard.writeText(email)
                 btn.classList.add('is-copied')
-                btn.innerHTML = `${ICONS.check} <span>Copied!</span>`
+                iconSlot.innerHTML = ICONS.check
                 clearTimeout(timer)
                 timer = setTimeout(() => {
                     btn.classList.remove('is-copied')
-                    btn.innerHTML = defaultMarkup
-                }, 2000)
+                    iconSlot.innerHTML = defaultIcon
+                }, 1800)
             } catch {
                 window.location.href = `mailto:${email}`
             }
